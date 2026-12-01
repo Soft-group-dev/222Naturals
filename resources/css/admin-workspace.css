@@ -1,0 +1,779 @@
+/* Metis layout adapted under the MIT license in public/metis. */
+
+.admin-info-button {
+    display: inline-flex;
+    inline-size: 28px;
+    block-size: 28px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    margin-inline-start: 4px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ma-muted, var(--foreground));
+    vertical-align: middle;
+    cursor: help;
+}
+
+.admin-info-button:is(:hover, :focus-visible, [aria-describedby]) {
+    background: var(--panel-tint, var(--muted));
+    color: var(--ma-green-dark, var(--foreground));
+}
+
+.admin-info-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
+}
+
+.admin-info-tip {
+    z-index: 80;
+    max-inline-size: min(270px, calc(100vw - 24px));
+    padding: 8px 11px;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.admin-component-label {
+    color: var(--ma-ink);
+    font-size: 0.875rem;
+    font-weight: 650;
+}
+
+.admin-control-help {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+.admin-workspace :is(.ma-kpi, .analytics-metric) {
+    position: relative;
+}
+
+.admin-workspace :is(.ma-kpi, .analytics-metric) > .admin-info-button {
+    position: absolute;
+    inset-block-start: 5px;
+    inset-inline-end: 6px;
+}
+
+.panel-nav-help {
+    display: flex;
+    align-items: center;
+}
+
+.panel-nav-help > [data-sidebar='menu-button'] {
+    min-width: 0;
+    flex: 1;
+}
+
+.panel-nav-help > .admin-info-button {
+    margin-inline-start: 0;
+    margin-inline-end: 3px;
+}
+
+[data-collapsible='icon'] .panel-nav-help > .admin-info-button {
+    display: none;
+}
+
+:root:has(.panel-frame) {
+    --destructive: #303030;
+}
+
+:root:has(.panel-frame) [data-slot='field-error'] {
+    color: light-dark(#292929, #ddd);
+    font-weight: 650;
+}
+
+[data-slot='sidebar-wrapper']:has(> .metis-header) {
+    --metis-header-height: 70px;
+    --sidebar-width: 280px !important;
+    --sidebar-width-icon: 70px !important;
+    padding-top: var(--metis-header-height);
+}
+
+[data-slot='sidebar-wrapper']:has(> .metis-header)
+    > [data-slot='sidebar']
+    > div:first-child,
+[data-slot='sidebar-wrapper']:has(> .metis-header)
+    > [data-slot='sidebar']
+    > div:has(> [data-sidebar='sidebar']) {
+    height: calc(100dvh - var(--metis-header-height));
+}
+
+[data-slot='sidebar-wrapper']:has(> .metis-header)
+    > [data-slot='sidebar']
+    > div:has(> [data-sidebar='sidebar']) {
+    top: var(--metis-header-height);
+    bottom: auto;
+}
+
+:is(
+    .metis-header,
+    .panel-frame,
+    [data-sidebar='sidebar'],
+    .ma-shell.ma-modal,
+    .panel-frame .ma-shell.ma-pane
+) {
+    --ma-canvas: var(--light-canvas);
+    --ma-paper: var(--light-surface);
+    --ma-ink: var(--light-ink);
+    --ma-muted: var(--light-muted);
+    --ma-border: var(--light-border);
+    --ma-green: var(--marketplace-brand);
+    --ma-green-dark: var(--marketplace-brand-deep);
+    --panel-tint: color-mix(in srgb, var(--ma-green) 9%, var(--ma-paper));
+    --panel-chart-line: var(--ma-green);
+    --panel-chart-secondary: var(--ma-ink);
+    --metis-header-bg: var(--ma-paper);
+    font-family:
+        Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.dark
+    :is(
+        .metis-header,
+        .panel-frame,
+        [data-sidebar='sidebar'],
+        .ma-shell.ma-modal,
+        .panel-frame .ma-shell.ma-pane
+    ) {
+    --ma-canvas: var(--background);
+    --ma-paper: var(--card);
+    --ma-ink: var(--foreground);
+    --ma-muted: #acbdb0;
+    --ma-border: #394a40;
+    --ma-green: color-mix(in srgb, var(--marketplace-brand) 46%, white);
+    --ma-green-dark: color-mix(in srgb, var(--marketplace-brand) 34%, white);
+    --panel-tint: color-mix(in srgb, var(--ma-green) 14%, var(--ma-paper));
+    --panel-on-accent: #111;
+    --metis-header-bg: var(--ma-paper);
+    color-scheme: dark;
+}
+
+.metis-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: minmax(0, var(--sidebar-width)) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    height: var(--metis-header-height);
+    padding-inline: 12px 20px;
+    border-bottom: 1px solid var(--ma-border);
+    background: var(--metis-header-bg);
+    color: var(--ma-ink);
+}
+
+.metis-header-brand,
+.metis-brand,
+.metis-header-tools,
+.metis-header-button {
+    display: flex;
+    align-items: center;
+}
+
+.metis-header-brand {
+    justify-content: space-between;
+    gap: 8px;
+    padding-right: 24px;
+}
+
+.metis-brand {
+    gap: 8px;
+    color: var(--ma-green-dark);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.metis-brand img {
+    flex: none;
+}
+
+.metis-header-tools {
+    gap: 6px;
+}
+
+.metis-header-button {
+    justify-content: center;
+    gap: 7px;
+    min-width: 34px;
+    height: 38px;
+    padding-inline: 6px;
+    border-radius: 8px;
+    color: var(--ma-ink);
+    cursor: pointer;
+}
+
+.metis-header-button:hover {
+    background: var(--panel-tint);
+    color: var(--ma-green-dark);
+}
+
+.metis-user {
+    max-width: 185px;
+}
+
+.metis-user > .grid {
+    min-width: 0;
+}
+
+.metis-user > span:first-child {
+    width: 24px;
+    height: 24px;
+    flex: none;
+}
+
+.metis-search {
+    --search-width: 400px;
+    position: relative;
+    width: min(100%, var(--search-width));
+    justify-self: start;
+    margin-left: clamp(0px, 8vw, 113px);
+}
+
+.metis-search input {
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 36px 8px 16px;
+    border: 1px solid var(--ma-border);
+    border-radius: 8px;
+    background: var(--ma-canvas);
+    color: var(--ma-ink);
+    font-size: 0.85rem;
+}
+
+.metis-search > svg {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    color: var(--ma-muted);
+    pointer-events: none;
+}
+
+.metis-search:has(> .admin-info-button) input {
+    padding-inline-end: 62px;
+}
+
+.metis-search:has(> .admin-info-button) > svg {
+    inset-inline-end: 38px;
+}
+
+.metis-search > .admin-info-button {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 6px;
+    margin: 0;
+    transform: translateY(-50%);
+}
+
+.metis-search-results {
+    position: absolute;
+    inset: calc(100% + 4px) 0 auto;
+    max-height: min(50dvh, 390px);
+    overflow: auto;
+    border: 1px solid var(--ma-border);
+    border-radius: 8px;
+    background: var(--ma-paper);
+    box-shadow: 0 10px 18px #0002;
+}
+
+.metis-search-results :is(a, p) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+.metis-search-results a:hover {
+    background: var(--panel-tint);
+}
+
+[data-sidebar='sidebar'] {
+    --sidebar: var(--metis-header-bg);
+    --sidebar-foreground: var(--ma-ink);
+    --sidebar-accent: var(--panel-tint);
+    --sidebar-accent-foreground: var(--ma-green-dark);
+    --sidebar-border: var(--ma-border);
+    background: var(--sidebar);
+    color-scheme: inherit;
+}
+
+[data-sidebar='sidebar'] [data-sidebar='content'] {
+    gap: 4px;
+}
+
+[data-sidebar='sidebar'] :is(.panel-nav-link, .panel-nav-group) {
+    height: 50px;
+    gap: 16px;
+    padding-inline: 16px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+[data-sidebar='sidebar'] .panel-nav-link[data-active='true'] {
+    background: var(--ma-green);
+    color: var(--panel-on-accent, white);
+    font-weight: 600;
+}
+
+[data-sidebar='sidebar'] .panel-nav-group {
+    color: var(--sidebar-foreground);
+}
+
+.metis-submenu {
+    margin-top: 4px;
+    padding: 4px 0;
+    border-radius: 8px;
+    background: var(--ma-canvas);
+}
+
+[data-sidebar='sidebar'] .metis-submenu .panel-nav-link {
+    height: 37px;
+    padding-inline-start: 29px;
+}
+
+.metis-nav-label {
+    margin: 14px 12px 0;
+    color: var(--ma-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.metis-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px 24px;
+    border-top: 1px solid var(--ma-border);
+    background: var(--metis-header-bg);
+    color: var(--ma-muted);
+    font-size: 0.82rem;
+}
+
+.metis-footer a:hover {
+    color: var(--ma-green-dark);
+}
+
+[data-collapsible='icon'] .metis-nav-label {
+    display: none;
+}
+
+.panel-frame .ma-pane .ma-content {
+    gap: 16px;
+    max-width: none;
+    padding: clamp(24px, 4vw, 56px) clamp(16px, 1.5vw, 20px) 32px;
+}
+
+.admin-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.admin-page-heading h1 {
+    font-size: clamp(1.375rem, 2.4vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+}
+
+.admin-page-heading p {
+    margin-top: 2px;
+    color: var(--ma-muted);
+    font-size: 0.875rem;
+}
+
+.admin-page-heading .ma-button {
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.panel-frame .panel-heading {
+    min-height: 0;
+    padding: 0;
+    background: none;
+    color: var(--ma-ink);
+}
+
+.panel-frame .panel-heading::before,
+.panel-frame .panel-emblem {
+    display: none;
+}
+
+.panel-frame .panel-heading h1 {
+    color: var(--ma-ink);
+    font:
+        600 1.5rem/1.2 Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        sans-serif;
+    letter-spacing: normal;
+}
+
+.panel-frame .panel-description,
+.panel-frame .panel-kicker {
+    color: var(--ma-muted);
+}
+
+.metis-report-tools .ma-button {
+    min-height: 42px;
+}
+
+.metis-report-tools .ma-button.metis-icon-button {
+    min-width: 42px;
+}
+
+.panel-frame .ma-pane :is(.ma-card, .ma-filters, .ma-empty) {
+    border-radius: 12px;
+    box-shadow: 0 1px 2px #0000000d;
+}
+
+.panel-frame .ma-pane .ma-card {
+    padding: 16px;
+}
+
+.panel-frame .ma-pane :is(.ma-quiet, .ma-chart-open),
+.ma-shell.ma-modal .ma-quiet {
+    border-color: var(--ma-border);
+    background: var(--ma-paper);
+    color: var(--ma-green-dark);
+}
+
+.panel-frame .ma-pane .ma-quiet:hover:not(:disabled),
+.panel-frame .ma-pane .ma-chart-card:hover .ma-chart-open {
+    background: var(--panel-tint);
+}
+
+.panel-frame .ma-pane .ma-report-controls {
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.panel-frame .ma-pane .ma-report-presets {
+    gap: 0;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid var(--ma-green);
+    border-radius: 8px;
+    background: var(--ma-paper);
+}
+
+.panel-frame .ma-pane .ma-report-presets button {
+    border-radius: 0;
+    color: var(--ma-green-dark);
+}
+
+.panel-frame .ma-pane .ma-report-presets button[aria-pressed='true'] {
+    background: var(--ma-green);
+    color: var(--panel-on-accent, white);
+}
+
+.panel-frame .ma-pane .ma-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.panel-frame .ma-pane .ma-kpi {
+    min-height: 120px;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: center;
+    gap: 2px 12px;
+    padding: clamp(15px, 1.7vw, 24px);
+}
+
+.panel-frame .ma-pane .ma-kpi strong {
+    font-size: clamp(1rem, 1.8vw, 1.5rem);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.panel-frame .ma-pane .ma-kpi-icon,
+.dashboard-action-icon {
+    background: var(--panel-tint);
+    color: var(--ma-green-dark);
+}
+
+.panel-frame .ma-pane .ma-kpi .ma-kpi-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+}
+
+.panel-frame .ma-pane .ma-chart-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.panel-frame .ma-pane .ma-chart-card {
+    grid-column: span 3;
+}
+
+.metis-chart-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.metis-chart-tools .ma-report-presets {
+    position: relative;
+    z-index: 1;
+}
+
+.panel-frame .ma-pane [data-chart='gmv'] {
+    grid-column: span 4;
+    min-height: 332px;
+    border-top: 1px solid var(--ma-border);
+}
+
+.panel-frame .ma-pane :is(.admin-tasks, [data-chart='revenue']) {
+    grid-column: span 2;
+}
+
+.metis-recent-orders {
+    grid-column: span 4;
+}
+
+.metis-recent-orders .ma-detail-table {
+    margin-top: 12px;
+}
+
+.panel-frame
+    .ma-pane
+    :is(.ma-chart-card, .admin-tasks, .metis-recent-orders)
+    h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.admin-tasks > div {
+    display: grid;
+    margin-top: 18px;
+}
+
+.admin-task-link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0;
+    font-size: 0.875rem;
+}
+
+.admin-task-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px;
+}
+
+.admin-task-row + .admin-task-row {
+    border-top: 1px solid var(--ma-border);
+}
+
+.admin-task-link .ma-kpi-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.admin-task-link:hover {
+    color: var(--ma-green-dark);
+}
+
+.panel-frame .ma-pane .panel-record-list {
+    padding: 0;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+}
+
+.dashboard-column,
+.dashboard-actions {
+    display: grid;
+    gap: 16px;
+}
+
+.dashboard-panel h2 {
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-actions {
+    gap: 6px;
+}
+
+.dashboard-action {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 62px;
+    border: 1px solid var(--ma-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.dashboard-action:hover {
+    border-color: var(--ma-green);
+    background: var(--panel-tint);
+}
+
+.dashboard-action-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+}
+
+.dashboard-action-label {
+    display: grid;
+    gap: 2px;
+    font-size: 0.875rem;
+}
+
+.dashboard-action-label small,
+.dashboard-profile .text-muted-foreground {
+    color: var(--ma-muted);
+}
+
+.dashboard-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    padding: 12px;
+    background: var(--panel-tint);
+}
+
+.dashboard-profile > div {
+    min-width: 0;
+}
+
+@media (max-width: 1250px) {
+    .panel-frame .ma-pane .ma-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1020px) {
+    .metis-search {
+        margin-left: 0;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .panel-frame .ma-pane .ma-chart-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .panel-frame .ma-pane :is(.ma-chart-card, [data-chart='revenue']) {
+        grid-column: span 1;
+    }
+
+    .panel-frame
+        .ma-pane
+        :is([data-chart='gmv'], .admin-tasks, .metis-recent-orders) {
+        grid-column: 1 / -1;
+        min-height: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    [data-slot='sidebar-wrapper']:has(> .metis-header) {
+        --metis-header-height: 60px;
+    }
+
+    .metis-header {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 6px;
+        padding-inline: 6px;
+    }
+
+    .metis-header-brand {
+        gap: 3px;
+        padding-right: 0;
+    }
+
+    .metis-search input {
+        min-height: 38px;
+        padding-inline-start: 8px;
+    }
+
+    .metis-search:has(> .admin-info-button) input {
+        padding-inline-end: 36px;
+    }
+
+    .metis-search:has(> .admin-info-button) > svg {
+        display: none;
+    }
+
+    .metis-header-tools {
+        gap: 0;
+    }
+
+    .metis-header
+        :is(
+            .metis-brand span,
+            .metis-fullscreen,
+            .metis-user > .grid,
+            .metis-user > svg
+        ) {
+        display: none;
+    }
+}
+
+@media (max-width: 580px) {
+    .admin-page-heading {
+        flex-wrap: wrap;
+    }
+
+    .panel-frame .ma-pane .ma-kpi {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
+        justify-items: start;
+        min-height: 0;
+    }
+
+    .panel-frame .ma-pane .ma-kpi .ma-kpi-icon {
+        width: 34px;
+        height: 34px;
+        grid-row: auto;
+    }
+
+    .panel-frame .ma-pane :is(.ma-chart-card, [data-chart='revenue']) {
+        grid-column: 1 / -1;
+    }
+
+    .panel-frame .ma-pane [data-chart='gmv'] > header {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .panel-frame .ma-pane .ma-report-presets button {
+        padding-inline: 7px;
+        font-size: 0.78rem;
+    }
+}
